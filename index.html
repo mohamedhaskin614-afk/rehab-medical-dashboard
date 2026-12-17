@@ -6,197 +6,85 @@
 <title>康复医疗出海内容看板 · 甲方专用</title>
 <style>
   :root {
-    --bg: #0a0f1c;
-    --card: #141b2d;
-    --card-hover: #1a2340;
-    --accent: #3b82f6;
-    --accent-soft: #60a5fa;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --border: #1e293b;
+    --bg: #0a0f1c; --card: #141b2d; --card-hover: #1a2340;
+    --accent: #3b82f6; --accent-soft: #60a5fa;
+    --text: #e2e8f0; --muted: #94a3b8; --border: #1e293b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    min-height: 100vh;
-  }
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e40af 60%, #3b82f6 100%);
-    padding: 40px 24px 32px;
-    text-align: center;
-    border-bottom: 1px solid var(--border);
-  }
-  header h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; }
-  header h1 span { color: #93c5fd; }
-  header .subtitle { color: #cbd5e1; margin-top: 8px; font-size: 1.05rem; max-width: 720px; margin-left: auto; margin-right: auto; }
-  header .meta { margin-top: 16px; font-size: 0.9rem; color: #93c5fd; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1e40af 60%, #3b82f6 100%); padding: 40px 24px 32px; text-align: center; }
+  header h1 { font-size: 2.1rem; font-weight: 800; } header h1 span { color: #93c5fd; }
+  header .subtitle { color: #cbd5e1; margin-top: 8px; }
   .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px; }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-  .stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 16px;
-    text-align: center;
-  }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; }
   .stat .num { font-size: 1.8rem; font-weight: 700; color: var(--accent-soft); }
-  .stat .label { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-
-  .filters {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-  .filter-btn {
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 0.88rem;
-    transition: all 0.15s;
-  }
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent);
-  }
-
-  .search {
-    margin-bottom: 24px;
-  }
-  .search input {
-    width: 100%;
-    max-width: 520px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 1rem;
-    outline: none;
-  }
-  .search input:focus { border-color: var(--accent); }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .card:hover { background: var(--card-hover); border-color: #334155; transform: translateY(-3px); }
-  .card .tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: #1e3a8a;
-    color: #93c5fd;
-    margin-bottom: 10px;
-    align-self: flex-start;
-  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .filter-btn { padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+  .filter-btn.active, .filter-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .search input { width: 100%; max-width: 520px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; transition: all 0.2s; }
+  .card:hover { background: var(--card-hover); transform: translateY(-3px); }
+  .card .tag { display: inline-block; font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; background: #1e3a8a; color: #93c5fd; margin-bottom: 10px; }
   .card .tag.chuhai { background: #064e3b; color: #6ee7b7; }
-  .card h3 { font-size: 1.08rem; margin-bottom: 8px; line-height: 1.4; }
+  .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
   .card .date { color: var(--muted); font-size: 0.8rem; margin-bottom: 10px; }
-  .card .summary { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; flex-grow: 1; }
-  .card details { margin-top: 8px; }
-  .card summary { cursor: pointer; color: var(--accent-soft); font-size: 0.88rem; font-weight: 500; }
+  .card .summary { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; }
+  .card details summary { cursor: pointer; color: var(--accent-soft); font-size: 0.88rem; }
   .card details p { margin-top: 8px; font-size: 0.88rem; color: #94a3b8; }
-  .card details strong { color: var(--text); }
-  .card .links { margin-top: 12px; }
-  .card .links a {
-    display: inline-block;
-    margin-right: 10px;
-    color: var(--accent-soft);
-    text-decoration: none;
-    font-size: 0.85rem;
-  }
-  .card .links a:hover { text-decoration: underline; }
-
-  footer {
-    text-align: center;
-    padding: 40px 20px 30px;
-    color: var(--muted);
-    font-size: 0.85rem;
-    border-top: 1px solid var(--border);
-    margin-top: 40px;
-  }
+  .card .links a { color: var(--accent-soft); margin-right: 10px; font-size: 0.85rem; text-decoration: none; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.85rem; }
 </style>
 </head>
 <body>
 <header>
   <h1>康复医疗<span>出海</span>内容看板</h1>
   <p class="subtitle">全球康复医疗高价值内容精选 · 优先社媒与出海案例 · 供甲方决策参考</p>
-  <div class="meta" id="meta">更新时间加载中...</div>
+  <div class="meta" id="meta">加载中...</div>
 </header>
-
 <div class="container">
   <div class="stats" id="stats"></div>
-
   <div class="filters" id="filters">
     <button class="filter-btn active" data-cat="all">全部</button>
     <button class="filter-btn" data-cat="出海">出海相关</button>
     <button class="filter-btn" data-cat="医疗旅游">医疗旅游</button>
     <button class="filter-btn" data-cat="技术">技术趋势</button>
-    <button class="filter-btn" data-cat="内容营销">内容营销</button>
+    <button class="filter-btn" data-cat="康复">康复内容</button>
   </div>
-
-  <div class="search">
-    <input type="text" id="search" placeholder="搜索标题、摘要或关键词...">
-  </div>
-
+  <div class="search"><input type="text" id="search" placeholder="搜索标题、摘要或关键词..."></div>
   <div class="grid" id="grid"></div>
 </div>
-
-<footer>
-  康复医疗出海项目内容看板 · 数据来源：全球社媒（X / LinkedIn）与专业报道<br>
-  本看板仅供内部参考，链接均为公开可点击原文
-</footer>
-
+<footer>康复医疗出海项目内容看板 · 数据来源：全球社媒与专业报道 · 本看板仅供内部参考</footer>
 <script>
-const DATA = {"title": "康复医疗出海内容看板", "description": "全球康复医疗高价值内容精选（优先社媒与出海案例），供甲方参考", "updated": "2026-12-16", "total": 8, "chuhai_count": 5, "items": [{"date": "2026-12-16", "category": "出海 · 医疗旅游", "title": "Dubai Aster Walk Again 机器人神经康复中心正式开业", "link": "https://gulfnews.com/uae/health/a-look-inside-aster-walk-again-how-robotic-technology-is-giving-patients-new-hope-1.500779012", "x_link": "https://x.com/gulf_news/status/2131113167497396692", "summary": "Aster DM Healthcare 在迪拜 Al Safa 开业首个 UAE 先进机器人神经康复中心，配备 14+ 国际设备（Cyberdyne HAL、Hand of Hope 等），服务中风、脊髓损伤等患者，强调神经可塑性与加速恢复。", "why_popular": "高情绪密度（重新行走新希望）+ 视觉冲击 + 具体技术清单，适合医疗旅游传播。", "reusable": "开业仪式 + 技术来源清单 + 患者受益叙事模板。", "insight": "迪拜作为 GCC 枢纽，整合多国技术吸引区域患者。中国产品可类似模式进入中东，强调认证与本地团队。"}, {"date": "2026-12-16", "category": "出海 · 产品扩张", "title": "中国外骨骼机器人加速出海：MileBot 海外营收占比约 1/3", "link": "https://www.ecns.cn/cns-wire/2026-12-08/detail-ihfnvnhe3779941.shtml", "summary": "IDC：2025 年中国外骨骼市场规模超 16 亿元。MileBot 累计销量超 1 万台，约 1/3 营收来自海外。正探索 BCI 结合并下沉社区家庭。", "why_popular": "硬核数据 + 科幻走进现实叙事，高信息密度适合 B2B。", "reusable": "国内应用 → 海外营收比例 → 技术迭代路径案例模板。", "insight": "价格竞争力与核心技术是关键。内容突出海外占比与多国报道建立信任。"}, {"date": "2026-12-16", "category": "出海 · 东南亚落地", "title": "Robotimize 在马来西亚私立医院展示 RoboCT UGO 外骨骼", "link": "https://www.einpresswire.com/article/960406206/", "summary": "向康复团队展示 UGO 下肢外骨骼，强调临床医生主导（被动/主动模式、数据管理）。CEO 强调“医生理解其工作原理才最有用”。", "why_popular": "实用导向的临床 showcase，解决医生信任痛点。", "reusable": "教育式内容结构（设备 + 临床问题解答 + 演示）。", "insight": "东南亚进入需先临床培训建信任，从私立医院试点开始。"}, {"date": "2026-12-14", "category": "出海 · 企业案例", "title": "Fourier Intelligence 全球覆盖与 PERKESO 马来西亚订单", "link": "https://www.linkedin.com/pulse/fourier-rehab-expands-its-vision-wellness-through-intelligent-k6lxc", "summary": "产品进入 40+ 国家约 2000 家机构。MEDICA 2026 展示人形机器人与康复生态。此前海外业务收入翻倍，PERKESO 多百万订单。", "why_popular": "展会高曝光 + 全球覆盖数据，专业受众互动强。", "reusable": "产品矩阵 + 应用场景 + 全球覆盖数据模板。", "insight": "从单品转向解决方案。内容用全球数据建信任，需本地化服务。"}, {"date": "2026-12-16", "category": "技术趋势 · 居家", "title": "香港 AI 远距复健系统（手机镜头）被医院采用", "link": "https://it-square.hk/article/2026/12/20261214airemoterehab", "summary": "RophAI 开发仅靠手机/平板镜头捕捉动作的 AI 复健系统，已在北区医院及社福机构采用，低门槛居家训练。", "why_popular": "解决往返负担痛点，科技感 + 实用。", "reusable": "痛点-解决方案-真实采用案例。", "insight": "远程/居家是低成本出海切入点，尤其发展中市场。"}, {"date": "2026-12-16", "category": "医疗旅游", "title": "土耳其机器人辅助康复成功案例（6 周恢复独立行走）", "link": "https://x.com/ismgovtr/status/2132422085766955277", "summary": "62 岁中风患者经约 6 周机器人辅助 + 物理/职业治疗，恢复独立行走与日常活动。", "why_popular": "具体患者故事 + 量化时间，高情绪共鸣。", "reusable": "前后对比案例模板（背景 → 方案 → 结果）。", "insight": "土耳其医疗旅游强势。可借鉴成功故事系列吸引国际患者。"}, {"date": "2026-12-08", "category": "市场数据", "title": "全球外骨骼康复机器人市场 CAGR 27.4% 预测", "link": "https://www.dri.co.jp/auto/report/lpi/260107-global-exoskeleton-rehabilitation-robot.html", "summary": "2025 年约 5.07 亿美元，预计 2032 年达 27.44 亿美元。产量约 1.21 万台，单价约 4.28 万美元。", "why_popular": "权威市场数据，适合决策层。", "reusable": "CAGR + 驱动因素结构。", "insight": "高增长窗口期，中国厂商有成本与迭代优势。"}, {"date": "2026-12-16", "category": "内容营销参考", "title": "患者真实反馈建立信任（Pure Physiotherapy 案例）", "link": "https://x.com/Pure_Physio/status/2133170778413887917", "summary": "分享患者“被倾听”“有清晰计划”“最佳互动”等正面反馈。", "why_popular": "真实情感，信任建设效果好。", "reusable": "患者原声引用 + 团队感谢结构。", "insight": "内容营销需真实患者声音（合规前提下），比纯技术宣传更有效。"}]};
-
+let DATA = { items: [], updated: "" };
+async function load() {
+  try {
+    const res = await fetch("data.json");
+    DATA = await res.json();
+  } catch (e) {
+    document.getElementById("grid").innerHTML = "<p style='color:#f87171'>数据加载失败，请刷新重试</p>";
+    return;
+  }
+  renderStats();
+  applyFilter();
+}
 function renderStats() {
-  const total = DATA.total || DATA.items.length;
+  const total = DATA.items.length;
   const chuhai = DATA.items.filter(i => i.category.includes("出海") || i.category.includes("医疗旅游")).length;
   document.getElementById("stats").innerHTML = `
     <div class="stat"><div class="num">${total}</div><div class="label">精选条目</div></div>
     <div class="stat"><div class="num">${chuhai}</div><div class="label">出海 / 医疗旅游</div></div>
-    <div class="stat"><div class="num">${DATA.updated || "2026-12-16"}</div><div class="label">最近更新</div></div>
+    <div class="stat"><div class="num">${DATA.updated || ""}</div><div class="label">最近更新</div></div>
   `;
-  document.getElementById("meta").textContent = `数据更新：${DATA.updated || "2026-12-16"} · 共 ${total} 条精选`;
+  document.getElementById("meta").textContent = `数据更新：${DATA.updated || ""} · 共 ${total} 条`;
 }
-
 function renderCards(list) {
   const grid = document.getElementById("grid");
-  if (!list.length) {
-    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:40px;">暂无匹配内容</p>';
-    return;
-  }
+  if (!list.length) { grid.innerHTML = "<p style='text-align:center;color:#94a3b8;padding:40px'>暂无匹配内容</p>"; return; }
   grid.innerHTML = list.map(item => `
     <div class="card">
-      <span class="tag ${item.category.includes('出海') || item.category.includes('医疗旅游') ? 'chuhai' : ''}">${item.category}</span>
+      <span class="tag ${item.category.includes('出海')||item.category.includes('医疗旅游')?'chuhai':''}">${item.category}</span>
       <h3>${item.title}</h3>
       <div class="date">${item.date}</div>
       <div class="summary">${item.summary}</div>
@@ -207,48 +95,32 @@ function renderCards(list) {
         <p><strong>出海启示：</strong>${item.insight || '-'}</p>
       </details>
       <div class="links">
-        <a href="${item.link}" target="_blank" rel="noopener">原文链接</a>
-        ${item.x_link ? `<a href="${item.x_link}" target="_blank" rel="noopener">X 帖子</a>` : ''}
+        ${item.link ? `<a href="${item.link}" target="_blank">原文链接</a>` : ''}
+        ${item.x_link ? `<a href="${item.x_link}" target="_blank">X 帖子</a>` : ''}
       </div>
     </div>
   `).join('');
 }
-
-let currentFilter = "all";
-let searchQuery = "";
-
+let currentFilter = "all", searchQuery = "";
 function applyFilter() {
   let list = DATA.items;
-  if (currentFilter !== "all") {
-    list = list.filter(i => i.category.includes(currentFilter));
-  }
+  if (currentFilter !== "all") list = list.filter(i => i.category.includes(currentFilter));
   if (searchQuery) {
     const q = searchQuery.toLowerCase();
-    list = list.filter(i => 
-      i.title.toLowerCase().includes(q) || 
-      i.summary.toLowerCase().includes(q) ||
-      (i.insight || "").toLowerCase().includes(q)
-    );
+    list = list.filter(i => i.title.toLowerCase().includes(q) || i.summary.toLowerCase().includes(q) || (i.insight||"").toLowerCase().includes(q));
   }
   renderCards(list);
 }
-
-document.getElementById("filters").addEventListener("click", e => {
+document.getElementById("filters").onclick = e => {
   if (e.target.classList.contains("filter-btn")) {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     e.target.classList.add("active");
     currentFilter = e.target.dataset.cat;
     applyFilter();
   }
-});
-
-document.getElementById("search").addEventListener("input", e => {
-  searchQuery = e.target.value.trim();
-  applyFilter();
-});
-
-renderStats();
-applyFilter();
+};
+document.getElementById("search").oninput = e => { searchQuery = e.target.value.trim(); applyFilter(); };
+load();
 </script>
 </body>
 </html>
